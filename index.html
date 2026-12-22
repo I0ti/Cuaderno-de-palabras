@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cuaderno">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ECEDEE">
+<title>Cuaderno de palabras</title>
+<style>
+:root{
+  --bg:#ECEDEE; --dot:#b7bcc0; --ink:#1f2326;
+  --dark:#4C5760; --steel:#93A8AC; --cream:#F5ECD1; --khaki:#A59E8C;
+  --font:'Courier New',Courier,monospace;--dotimg:radial-gradient(circle,var(--dot) 1.1px,transparent 1.5px);--wtxt:#1f2326;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:var(--font);color:var(--ink);min-height:100vh;
+  background-color:var(--bg);
+  background-image:var(--dotimg);
+  background-size:16px 16px;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:calc(110px + env(safe-area-inset-bottom));
+}
+button,input,select,textarea{font:inherit;color:inherit}
+.cover{padding:22px 20px 0}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.kicker{font-size:16px}
+.owner{font-size:24px;font-weight:bold;word-break:break-word}
+.hd-r{display:flex;align-items:center;gap:10px;flex:none}
+.acr{font-size:30px;font-weight:bold;color:var(--khaki);letter-spacing:.04em}
+.menu-btn{width:40px;height:40px;border:0;border-radius:10px;background:var(--khaki);color:#fff;font-size:20px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.section-title{font-size:21px;font-weight:bold;text-transform:uppercase;margin:20px 0 12px;letter-spacing:.02em}
+main{padding:0 18px}
+.blk{border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.blk-word{background:var(--steel);color:var(--wtxt)}
+.blk-def{background:var(--dark);color:#f4f4f2}
+.blk-ex{background:var(--cream)}
+.blk-stat{background:var(--dark);color:#f4f4f2;text-align:center}
+.cap{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:bold;margin-bottom:6px;opacity:.85}
+.word{font-size:34px;font-weight:bold;word-break:break-word;line-height:1.15}
+.ipa{font-size:16px;margin-top:4px}
+p{margin:4px 0 0;line-height:1.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.row>.grow{flex:1}
+.spk{width:46px;height:46px;border-radius:50%;border:0;background:var(--cream);font-size:18px;cursor:pointer;flex:none}
+.chip{display:inline-block;background:var(--cream);color:var(--ink);padding:9px 14px;border-radius:12px;border:0;text-decoration:none;font-size:14px;font-weight:bold;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--khaki);color:#fff;font-weight:bold;cursor:pointer;flex:1;text-align:center}
+.btn.ghost{background:var(--cream);color:var(--ink)}
+.btn.danger{background:#a4372f}
+.btn.small{flex:none;padding:8px 12px;font-size:13px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
+.item b{font-size:18px}
+.small{font-size:13px;opacity:.8}
+.banner{background:var(--cream);border-radius:12px;padding:12px;margin-bottom:14px;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+input,textarea,select{width:100%;padding:12px;border:2px solid var(--dark);border-radius:10px;background:var(--cream);margin:4px 0 12px;font-size:16px}
+textarea{resize:vertical}
+label.cap{display:block}
+/* Bottom tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.tab{background:var(--khaki);color:#fff;border:0;border-radius:14px;padding:12px 4px;font-size:12px;font-weight:bold;line-height:1.25;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .15s,box-shadow .15s}
+.tab.on{transform:translateY(-6px);box-shadow:0 10px 0 rgba(0,0,0,.22),0 14px 18px rgba(0,0,0,.25)}
+/* Menu sheet */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;z-index:20}
+.sheet.hidden{display:none}
+.panel{background:var(--bg);width:100%;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));background-image:var(--dotimg);background-size:16px 16px}
+.panel h2{font-size:20px;text-transform:uppercase;margin:0 0 6px}
+.segs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.seg{flex:1;min-width:120px;border:0;border-radius:12px;padding:12px 10px;background:var(--khaki);color:#fff;font-weight:bold;cursor:pointer;text-align:center}
+.seg.on{background:var(--dark);color:#fff}
+.seg.danger{background:#a4372f}
+.palgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.pal{min-width:0;width:100%;border:3px solid transparent;border-radius:14px;padding:8px;background:transparent;cursor:pointer;text-align:left;color:var(--ink)}
+.pal.on{border-color:var(--dark)}
+.sw{display:flex;height:30px;border-radius:8px;overflow:hidden;margin-bottom:6px;border:1px solid rgba(0,0,0,.25)}
+.sw i{flex:1}
+.pal span.lbl{font-size:13px;font-weight:bold}
+.note{font-size:12px;opacity:.8;margin:-6px 0 14px}
+.toast{position:fixed;bottom:112px;left:50%;transform:translateX(-50%);background:rgba(31,35,38,.9);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90%;text-align:center}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="hd">
+    <div>
+      <div class="kicker">Cuaderno de:</div>
+      <div class="owner" id="owner"></div>
+    </div>
+    <div class="hd-r">
+      <span class="acr" id="acr"></span>
+      <button class="menu-btn" onclick="openMenu()" aria-label="Menú">≡</button>
+    </div>
+  </div>
+  <div class="section-title" id="title"></div>
+</div>
+<main id="app"></main>
+<nav class="tabs">
+  <button class="tab" data-tab="hoy" onclick="setTab('hoy')">Palabra<br>del día</button>
+  <button class="tab" data-tab="anadir" onclick="setTab('anadir')">Añadir<br>palabra</button>
+  <button class="tab" data-tab="lista" onclick="setTab('lista')">Mis<br>palabras</button>
+  <button class="tab" data-tab="repaso" onclick="setTab('repaso')">Repaso</button>
+</nav>
+<div class="sheet hidden" id="sheet" onclick="if(event.target===this)closeMenu()"></div>
+<script>
+const KEY='cuaderno_v4';
+const INTERVALS=[1,3,7,14,30];
+const CAMBRIDGE='https://dictionary.cambridge.org/es/diccionario/ingles/';
+const LAROUSSE='https://www.larousse.com/es/diccionarios/aleman-espanol';
+const FONTS={courier:"'Courier New',Courier,monospace",didot:"Didot,'Bodoni 72','Times New Roman',serif",helvetica:"'Helvetica Neue',Helvetica,Arial,sans-serif"};
+const PALETTES={
+  steel:{name:'Acero',colors:['#4C5760','#93A8AC','#F5ECD1','#A59E8C'],dark:'#4C5760',steel:'#93A8AC',khaki:'#A59E8C',bg:'#ECEDEE',dot:'#b7bcc0',wtxt:'#1f2326'},
+  terra:{name:'Terracota',colors:['#5C4742','#8D5B4C','#F5ECD1','#5A2A27'],dark:'#5C4742',steel:'#8D5B4C',khaki:'#B39382',bg:'#F1EADF',dot:'#c3b19e',wtxt:'#ffffff'},
+  bosque:{name:'Bosque',colors:['#162418','#596F62','#F5ECD1','#D56F3E'],dark:'#162418',steel:'#596F62',khaki:'#D56F3E',bg:'#ECEEE9',dot:'#b4beb5',wtxt:'#ffffff'},
+  oliva:{name:'Oliva',colors:['#4F5B4E','#152916','#F5ECD1','#707B52'],dark:'#152916',steel:'#4F5B4E',khaki:'#707B52',bg:'#EDEEE8',dot:'#b8bdae',wtxt:'#ffffff'}
+};
+const TITLES={hoy:'Palabra del día',anadir:'Añadir palabra',lista:'Mis palabras',repaso:'Repaso'};
+
+const BASE_RAW=[
+["ambitious","en","/æmˈbɪʃəs/","ambicioso","She is very ambitious and wants to become a partner by thirty."],
+["appreciate","en","/əˈpriːʃieɪt/","apreciar, agradecer","I really appreciate your help."],
+["awkward","en","/ˈɔːkwəd/","incómodo, torpe","There was an awkward silence after the joke."],
+["cautious","en","/ˈkɔːʃəs/","cauteloso","Be cautious when you drive on icy roads."],
+["consequence","en","/ˈkɒnsɪkwəns/","consecuencia","Every action has a consequence."],
+["convince","en","/kənˈvɪns/","convencer","It took hours to convince him to come."],
+["curious","en","/ˈkjʊəriəs/","curioso","The child was curious about everything."],
+["deadline","en","/ˈdedlaɪn/","fecha límite","The deadline for the report is Friday."],
+["delicate","en","/ˈdelɪkət/","delicado, frágil","This porcelain is very delicate."],
+["dependable","en","/dɪˈpendəbl/","fiable, de confianza","He is a dependable colleague."],
+["eager","en","/ˈiːɡə/","ansioso, entusiasta","The students were eager to start the project."],
+["embarrassed","en","/ɪmˈbærəst/","avergonzado","She felt embarrassed when she forgot his name."],
+["enormous","en","/ɪˈnɔːməs/","enorme","The house had an enormous garden."],
+["essential","en","/ɪˈsenʃl/","esencial","Water is essential for life."],
+["evidence","en","/ˈevɪdəns/","prueba, evidencia","The police found evidence at the scene."],
+["exhausted","en","/ɪɡˈzɔːstɪd/","agotado","After the marathon, I was completely exhausted."],
+["fortunate","en","/ˈfɔːtʃənət/","afortunado","We were fortunate to find a table."],
+["generous","en","/ˈdʒenərəs/","generoso","It was generous of her to share her lunch."],
+["hesitate","en","/ˈhezɪteɪt/","dudar, vacilar","Don't hesitate to call me if you need anything."],
+["identify","en","/aɪˈdentɪfaɪ/","identificar","Can you identify the bird in this photo?"],
+["ignore","en","/ɪɡˈnɔː/","ignorar","He chose to ignore the warning signs."],
+["imagine","en","/ɪˈmædʒɪn/","imaginar","Imagine a world without music."],
+["indicate","en","/ˈɪndɪkeɪt/","indicar, señalar","The graph indicates a steady increase."],
+["influence","en","/ˈɪnfluəns/","influencia, influir","Parents have a strong influence on their children."],
+["journey","en","/ˈdʒɜːni/","viaje, trayecto","The journey to the coast took six hours."],
+["lazy","en","/ˈleɪzi/","perezoso","I was too lazy to cook tonight."],
+["literally","en","/ˈlɪtərəli/","literalmente","I literally couldn't stop laughing."],
+["neglect","en","/nɪˈɡlekt/","descuidar, desatender","Don't neglect your health."],
+["obvious","en","/ˈɒbviəs/","obvio","The answer was obvious to everyone."],
+["overcome","en","/ˌəʊvəˈkʌm/","superar, vencer","She overcame her fear of heights."],
+["patient","en","/ˈpeɪʃnt/","paciente","The teacher was patient with the slow students."],
+["precise","en","/prɪˈsaɪs/","preciso, exacto","Give me the precise time of the meeting."],
+["reluctant","en","/rɪˈlʌktənt/","reacio, renuente","He was reluctant to admit his mistake."],
+["resent","en","/rɪˈzent/","resentirse por","She resented being left out of the decision."],
+["sophisticated","en","/səˈfɪstɪkeɪtɪd/","sofisticado","The software uses sophisticated algorithms."],
+["suspicious","en","/səˈspɪʃəs/","sospechoso, desconfiado","The neighbours found the man's behaviour suspicious."],
+["tedious","en","/ˈtiːdiəs/","tedioso","Filling in forms is tedious."],
+["thrive","en","/θraɪv/","prosperar, florecer","Plants thrive in bright sunlight."],
+["trivial","en","/ˈtrɪviəl/","trivial, insignificante","Don't worry about trivial details."],
+["unique","en","/juˈniːk/","único","Every snowflake is unique."],
+["vague","en","/veɪɡ/","vago, impreciso","His instructions were too vague."],
+["vital","en","/ˈvaɪtl/","vital","Sleep is vital for memory."],
+["wander","en","/ˈwɒndə/","vagar, deambular","We wandered through the old town all afternoon."],
+["withdraw","en","/wɪðˈdrɔː/","retirar, retirarse","I want to withdraw some cash."],
+["bizarre","en","/bɪˈzɑː/","extraño, bizarro","The dream was bizarre."],
+["drowsy","en","/ˈdraʊzi/","somnoliento","The medicine made me drowsy."],
+["fragile","en","/ˈfrædʒaɪl/","frágil","Handle the box with care, it's fragile."],
+["grumpy","en","/ˈɡrʌmpi/","gruñón, malhumorado","He's grumpy in the mornings."],
+["jealous","en","/ˈdʒeləs/","celoso","She felt jealous of her sister's success."],
+["meticulous","en","/məˈtɪkjələs/","meticuloso","He is meticulous about his work."],
+["stubborn","en","/ˈstʌbən/","testarudo, obstinado","My cat is very stubborn."],
+["swift","en","/swɪft/","rápido, veloz","The response was swift."],
+["commute","en","/kəˈmjuːt/","desplazarse al trabajo","I commute by train every day."],
+["genuine","en","/ˈdʒenjuɪn/","auténtico, genuino","She showed genuine interest."],
+["scarce","en","/skeəs/","escaso","Water is scarce in the desert."],
+["cozy","en","/ˈkəʊzi/","acogedor","The café is small and cozy."],
+["outrageous","en","/aʊtˈreɪdʒəs/","escandaloso, indignante","The price was outrageous."],
+["procrastinate","en","/prəʊˈkræstɪneɪt/","procrastinar, dejar para luego","I always procrastinate before exams."],
+["sincere","en","/sɪnˈsɪə/","sincero","Please accept my sincere apologies."],
+["Abschied","de","/ˈapʃiːt/","despedida","Der Abschied fiel ihr schwer."],
+["ahnen","de","/ˈaːnən/","presentir, intuir","Ich ahnte schon, dass etwas passiert war."],
+["Bahnhof","de","/ˈbaːnhoːf/","estación de tren","Der Zug fährt gleich vom Bahnhof ab."],
+["behaglich","de","/bəˈhaːklɪç/","acogedor, cómodo","Das Zimmer wirkt sehr behaglich."],
+["beiläufig","de","/ˈbaɪˌlɔɪfɪç/","de pasada, casual","Er erwähnte es nur beiläufig."],
+["bequem","de","/bəˈkveːm/","cómodo","Der Sessel ist sehr bequem."],
+["betreten","de","/bəˈtreːtən/","avergonzado, cohibido","Er sah betreten zu Boden."],
+["Dankbarkeit","de","/ˈdaŋkbaːkaɪt/","gratitud","Sie zeigte ihre Dankbarkeit mit einem Brief."],
+["Eigentum","de","/ˈaɪɡəntuːm/","propiedad","Dieses Grundstück ist mein Eigentum."],
+["einsam","de","/ˈaɪnzaːm/","solitario","Im Winter fühlte sie sich oft einsam."],
+["Erfahrung","de","/ɛɐ̯ˈfaːʁʊŋ/","experiencia","Sie hat viel Erfahrung im Ausland."],
+["erschöpft","de","/ɛɐ̯ˈʃœpft/","agotado","Nach dem Lauf war ich völlig erschöpft."],
+["fleißig","de","/ˈflaɪsɪç/","aplicado, trabajador","Die Schüler sind sehr fleißig."],
+["Gelegenheit","de","/ɡəˈleːɡənhaɪt/","oportunidad","Ich nutze die Gelegenheit, dir zu danken."],
+["gemütlich","de","/ɡəˈmyːtlɪç/","acogedor, agradable","Wir haben es uns gemütlich gemacht."],
+["geräumig","de","/ɡəˈʁɔʏmɪç/","espacioso","Die Wohnung ist sehr geräumig."],
+["gewöhnen","de","/ɡəˈvøːnən/","acostumbrarse","Man gewöhnt sich schnell an die Stadt."],
+["Heimweh","de","/ˈhaɪmveː/","nostalgia de casa","Nach einer Woche hatte sie Heimweh."],
+["hoffentlich","de","/ˈhɔfn̩tlɪç/","ojalá, esperemos que","Hoffentlich regnet es morgen nicht."],
+["Kummer","de","/ˈkʊmɐ/","pena, disgusto","Sie erzählte mir von ihrem Kummer."],
+["lästig","de","/ˈlɛstɪç/","molesto, pesado","Die Mücken sind sehr lästig."],
+["Lebenslauf","de","/ˈleːbənslaʊf/","currículum vitae","Bitte schicken Sie Ihren Lebenslauf."],
+["merkwürdig","de","/ˈmɛʁkvʏʁdɪç/","extraño, curioso","Das ist ja merkwürdig."],
+["mutig","de","/ˈmuːtɪç/","valiente","Es war mutig, das offen zu sagen."],
+["Nachteil","de","/ˈnaːxtaɪl/","desventaja","Das hat auch einen Nachteil."],
+["nachdenklich","de","/ˈnaːxdɛŋklɪç/","pensativo","Er wirkte sehr nachdenklich."],
+["Rücksicht","de","/ˈʁʏkzɪçt/","consideración","Nimm bitte Rücksicht auf die Nachbarn."],
+["sich beschweren","de","/zɪç bəˈʃveːʁən/","quejarse","Er hat sich beim Chef beschwert."],
+["Sehnsucht","de","/ˈzeːnzʊxt/","anhelo, añoranza","Ich habe Sehnsucht nach dem Meer."],
+["spannend","de","/ˈʃpanənt/","emocionante, apasionante","Das Buch ist unglaublich spannend."],
+["sparsam","de","/ˈʃpaːɐ̯zaːm/","ahorrativo","Sie lebt sehr sparsam."],
+["Stau","de","/ʃtaʊ/","atasco","Wegen eines Staus kamen wir zu spät."],
+["stolz","de","/ʃtɔlts/","orgulloso","Die Eltern sind stolz auf ihren Sohn."],
+["Verlust","de","/fɛɐ̯ˈlʊst/","pérdida","Der Verlust des Hundes traf uns hart."],
+["verlegen","de","/fɛɐ̯ˈleːɡn̩/","tímido, avergonzado","Er wurde verlegen, als man ihn lobte."],
+["vermeiden","de","/fɛɐ̯ˈmaɪdn̩/","evitar","Man sollte Streit vermeiden."],
+["Vorschlag","de","/ˈfoːɐ̯ʃlaːk/","propuesta, sugerencia","Ich habe einen besseren Vorschlag."],
+["wahrscheinlich","de","/ˈvaːɐ̯ʃaɪnlɪç/","probablemente","Er kommt wahrscheinlich später."],
+["Wanderung","de","/ˈvandəʁʊŋ/","excursión a pie","Die Wanderung dauerte fünf Stunden."],
+["weltfremd","de","/ˈvɛltfʁɛmt/","ajeno al mundo","Er wirkt manchmal etwas weltfremd."],
+["Zufall","de","/ˈtsuːfal/","casualidad","Das war reiner Zufall."],
+["zuverlässig","de","/tsuˈfɛɐ̯lɛsɪç/","fiable, de fiar","Er ist ein sehr zuverlässiger Kollege."],
+["Ausrede","de","/ˈaʊsʁeːdə/","excusa","Das ist doch nur eine Ausrede."],
+["aufregend","de","/ˈaʊfʁeːɡənt/","emocionante, excitante","Die Reise war sehr aufregend."],
+["ausgeglichen","de","/ˈaʊsɡəɡlɪçn̩/","equilibrado, sereno","Sie wirkt ruhig und ausgeglichen."],
+["Bedenken","de","/bəˈdɛŋkn̩/","reparos, dudas","Ich habe Bedenken wegen des Preises."],
+["benachrichtigen","de","/bəˈnaːxʁɪçtɪɡn̩/","notificar, avisar","Wir werden Sie benachrichtigen."],
+["Brauch","de","/bʁaʊx/","costumbre, tradición","Es ist hier ein alter Brauch."],
+["Dringlichkeit","de","/ˈdʁɪŋlɪçkaɪt/","urgencia","Die Dringlichkeit der Lage war klar."],
+["eigensinnig","de","/ˈaɪɡn̩zɪnɪç/","obstinado, terco","Das Kind ist sehr eigensinnig."],
+["Empfang","de","/ɛmˈpfaŋ/","recepción","Der Empfang im Hotel war freundlich."],
+["enttäuschen","de","/ɛntˈtɔɪʃn̩/","decepcionar","Das Ergebnis hat mich enttäuscht."],
+["flüchtig","de","/ˈflʏçtɪç/","fugaz, superficial","Er warf nur einen flüchtigen Blick darauf."],
+["Gewissen","de","/ɡəˈvɪsn̩/","conciencia","Das schlechte Gewissen plagte ihn."],
+["Hinweis","de","/ˈhɪnvaɪs/","indicio, aviso","Die Polizei hat einen wichtigen Hinweis erhalten."],
+["kühn","de","/kyːn/","audaz, osado","Der kühne Plan überraschte alle."],
+["Lärm","de","/lɛʁm/","ruido","Der Lärm auf der Straße ist unerträglich."],
+["müde","de","/ˈmyːdə/","cansado","Ich bin nach der Arbeit immer müde."],
+["selbstverständlich","de","/zɛlpstˈfɛɐ̯ʃtɛntlɪç/","por supuesto, evidente","Das ist doch selbstverständlich."],
+["zögern","de","/ˈtsøːɡɐn/","vacilar, titubear","Zögern Sie nicht, mich anzurufen."]
+];
+const BASE=BASE_RAW.map((r,i)=>({id:'b'+i,word:r[0],lang:r[1],ipa:r[2],def:r[3],example:r[4],base:true}));
+
+let data=load();
+let tab='hoy',view='lista',cur=null,editId=null,search='',sheetOpen=false;
+let reviewing=false,reviewQueue=[],reviewIdx=0,reviewRevealed=false;
+
+function load(){
+  let d=null;
+  try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!d||!Array.isArray(d.words))d={words:[]};
+  d.known=Array.isArray(d.known)?d.known:[];
+  d.daily=(d.daily&&typeof d.daily==='object'&&!d.daily.date)?d.daily:{};
+  d.lastReview=d.lastReview||null;
+  d.lang=d.lang==='de'?'de':'en';
+  d.name=d.name||'';
+  d.font=['didot','helvetica'].includes(d.font)?d.font:'courier';
+  d.palette=PALETTES[d.palette]?d.palette:'steel';
+  d.bg=d.bg==='plain'?'plain':'dots';
+  return d;
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const today=()=>dk(new Date());
+function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return dk(d)}
+function daysSince(s){return s?Math.floor((Date.parse(today())-Date.parse(s))/86400000):Infinity}
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const userWord=id=>data.words.find(w=>w.id===id);
+const getWord=id=>userWord(id)||BASE.find(b=>b.id===id);
+const LANGNAME=l=>l==='en'?'Inglés':'Alemán';
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+
+function availablePool(){
+  return BASE.filter(b=>b.lang===data.lang&&!data.known.includes(b.id)&&!data.words.some(w=>w.lang===b.lang&&w.word.toLowerCase()===b.word.toLowerCase()));
+}
+function dailyWord(){
+  const t=today();
+  const cur=data.daily[data.lang];
+  if(cur&&cur.date===t){const w=BASE.find(b=>b.id===cur.id);if(w&&w.lang===data.lang)return w}
+  const pool=availablePool();
+  if(!pool.length){delete data.daily[data.lang];save();return null}
+  const pick=pool[Math.floor(Math.random()*pool.length)];
+  data.daily[data.lang]={date:t,id:pick.id};save();
+  return pick;
+}
+
+function speak(word,lang){
+  if(!('speechSynthesis' in window)){toast('Audio no disponible en este navegador');return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(word);
+  u.lang=lang==='de'?'de-DE':'en-US';u.rate=0.9;
+  speechSynthesis.speak(u);
+}
+function speakId(id){const w=getWord(id);if(w)speak(w.word,w.lang)}
+const spkBtn=id=>`<button class="spk" onclick="speakId('${id}')" aria-label="Escuchar">🔊</button>`;
+function linkChip(w){
+  if(w.lang==='en'){
+    const slug=encodeURIComponent(w.word.trim().toLowerCase().replace(/\s+/g,'-'));
+    return `<a class="chip" href="${CAMBRIDGE}${slug}" target="_blank" rel="noopener">Cambridge ↗</a>`;
+  }
+  return `<button class="chip" onclick="copiarDe('${w.id}')">Larousse ↗</button>`;
+}
+function copiarDe(id){
+  const w=getWord(id);
+  if(navigator.clipboard)navigator.clipboard.writeText(w.word).catch(()=>{});
+  toast('Copiada: '+w.word);
+  window.open(LAROUSSE,'_blank','noopener');
+}
+
+function ficha(w){
+  return `<div class="blk blk-word">
+    <div class="cap">${LANGNAME(w.lang)}</div>
+    <div class="word">${esc(w.word)}</div>
+    ${w.ipa?`<div class="ipa">${esc(w.ipa)}</div>`:''}
+    <div class="row">${spkBtn(w.id)}${linkChip(w)}</div>
+  </div>
+  ${w.def?`<div class="blk blk-def"><div class="cap">Definición</div><p>${esc(w.def)}</p></div>`:''}
+  ${w.example?`<div class="blk blk-ex"><div class="cap">Ejemplo</div><p><i>${esc(w.example)}</i></p></div>`:''}
+  ${w.notes?`<div class="blk blk-ex"><div class="cap">Notas</div><p>${esc(w.notes)}</p></div>`:''}`;
+}
+
+/* ---------- PALABRA DEL DÍA ---------- */
+function vHoy(){
+  const warn=(data.words.length&&daysSince(data.lastReview)>=7)?`<div class="banner">Llevas más de una semana sin repasar. Entra en Repaso cuando quieras.</div>`:'';
+  const w=dailyWord();
+  if(!w)return warn+`<div class="blk blk-ex"><p>Has visto todas las palabras de la lista base de ${LANGNAME(data.lang).toLowerCase()}.</p></div><div class="row"><button class="btn" onclick="resetKnown()">Reiniciar lista base</button></div>`;
+  return warn+ficha(w)+`<div class="row">
+      <button class="btn" onclick="guardarBase('${w.id}')">Guardar en mis palabras</button>
+      <button class="btn ghost" onclick="yaLaConozco('${w.id}')">Ya la conozco</button>
+    </div>`;
+}
+function guardarBase(id){
+  const b=BASE.find(x=>x.id===id);
+  if(data.words.some(w=>w.lang===b.lang&&w.word.toLowerCase()===b.word.toLowerCase())){toast('Ya está en tus palabras');return}
+  data.words.push({id:uid(),word:b.word,lang:b.lang,ipa:b.ipa,def:b.def,example:b.example,notes:'',added:today(),box:0,next:today(),from:'base'});
+  save();toast('Guardada en Mis palabras');render();
+}
+function yaLaConozco(id){
+  if(!data.known.includes(id))data.known.push(id);
+  delete data.daily[data.lang];save();toast('No volverá a salir como palabra del día');render();
+}
+function resetKnown(){data.known=[];data.daily={};save();render()}
+
+/* ---------- AÑADIR / EDITAR ---------- */
+function vAnadir(){
+  const w=editId?userWord(editId):null;
+  return formHTML(w||{word:'',lang:data.lang,ipa:'',def:'',example:'',notes:''},!!w);
+}
+function formHTML(w,isEdit){
+  return `<div class="blk blk-ex">
+    <span class="cap">Palabra</span>
+    <input id="f_word" value="${esc(w.word)}" autocapitalize="none" autocorrect="off">
+    <span class="cap">Idioma</span>
+    <select id="f_lang">
+      <option value="en" ${w.lang==='en'?'selected':''}>Inglés</option>
+      <option value="de" ${w.lang==='de'?'selected':''}>Alemán</option>
+    </select>
+    <span class="cap">Pronunciación</span>
+    <input id="f_ipa" value="${esc(w.ipa)}">
+    <span class="cap">Definición</span>
+    <textarea id="f_def" rows="3">${esc(w.def)}</textarea>
+    <span class="cap">Ejemplo de uso</span>
+    <textarea id="f_ex" rows="2">${esc(w.example)}</textarea>
+    <span class="cap">Notas</span>
+    <textarea id="f_notes" rows="2">${esc(w.notes)}</textarea>
+    <div class="row">
+      <button class="btn" onclick="saveWord()">${isEdit?'Guardar cambios':'Guardar palabra'}</button>
+      ${isEdit?'<button class="btn ghost" onclick="cancelEdit()">Cancelar</button>':''}
+    </div>
+  </div>`;
+}
+function saveWord(){
+  const word=$('#f_word').value.trim();
+  if(!word){alert('Escribe la palabra');return}
+  const obj={word,lang:$('#f_lang').value,ipa:$('#f_ipa').value.trim(),def:$('#f_def').value.trim(),example:$('#f_ex').value.trim(),notes:$('#f_notes').value.trim()};
+  let id=editId;
+  if(editId){Object.assign(userWord(editId),obj);toast('Cambios guardados')}
+  else{id=uid();data.words.push({id,...obj,added:today(),box:0,next:today(),from:'manual'});toast('Palabra guardada')}
+  save();
+  editId=null;tab='lista';view='detalle';cur=id;render();
+}
+function cancelEdit(){
+  const back=editId;editId=null;
+  tab='lista';view=back?'detalle':'lista';cur=back||cur;render();
+}
+function editWord(id){editId=id;tab='anadir';render()}
+
+/* ---------- MIS PALABRAS ---------- */
+function vLista(){
+  return `<div class="blk blk-ex" style="padding:12px"><input id="q" placeholder="Buscar palabra o definición" value="${esc(search)}" oninput="search=this.value;drawList()" style="margin:0"></div><div id="lst"></div>`;
+}
+function drawList(){
+  const q=search.toLowerCase();
+  const items=data.words
+    .filter(w=>w.lang===data.lang&&(w.word.toLowerCase().includes(q)||(w.def||'').toLowerCase().includes(q)))
+    .sort((a,b)=>a.word.localeCompare(b.word,'de'));
+  const el=$('#lst');if(!el)return;
+  el.innerHTML=items.length?items.map(w=>`<div class="blk blk-ex item" onclick="openDetail('${w.id}')">
+      <div><b>${esc(w.word)}</b>
+      <div class="small">${esc(w.def)}</div></div>
+      <button class="btn small" onclick="event.stopPropagation();editWord('${w.id}')">Editar</button></div>`).join('')
+    :`<div class="blk blk-ex"><p>No hay palabras de ${LANGNAME(data.lang).toLowerCase()} todavía. Guarda alguna desde la palabra del día o añádela en Añadir palabra.</p></div>`;
+}
+function openDetail(id){cur=id;view='detalle';render()}
+function vDetalle(){
+  const w=userWord(cur);
+  if(!w){view='lista';return vLista()}
+  return ficha(w)+`<div class="row">
+    <button class="btn" onclick="editWord('${w.id}')">Editar</button>
+    <button class="btn danger" onclick="delWord('${w.id}')">Borrar</button>
+  </div><div class="row"><button class="btn ghost" onclick="view='lista';render()">Volver a la lista</button></div>`;
+}
+function delWord(id){
+  const w=userWord(id);
+  if(!confirm('¿Borrar "'+w.word+'"?'))return;
+  data.words=data.words.filter(x=>x.id!==id);save();
+  view='lista';render();
+}
+
+/* ---------- REPASO ---------- */
+function shuffle(a){return a.sort(()=>Math.random()-0.5)}
+function startReview(mode){
+  const list=shuffle(data.words.filter(w=>w.lang===data.lang&&(mode==='all'||w.next<=today())));
+  if(!list.length){alert('No hay palabras para repasar');return}
+  reviewQueue=list.map(w=>w.id);reviewIdx=0;reviewRevealed=false;reviewing=true;render();
+}
+function reveal(){reviewRevealed=true;render()}
+function answer(ok){
+  const w=userWord(reviewQueue[reviewIdx]);
+  if(w){w.box=ok?Math.min(w.box+1,4):0;w.next=addDays(INTERVALS[w.box]);save()}
+  reviewIdx++;reviewRevealed=false;
+  if(reviewIdx>=reviewQueue.length){data.lastReview=today();save()}
+  render();
+}
+function endReview(){reviewing=false;render()}
+function vSesion(){
+  if(reviewIdx>=reviewQueue.length)return `<div class="blk blk-stat"><b>Repaso terminado</b><p class="small">Has repasado ${reviewQueue.length} palabras.</p></div><div class="row"><button class="btn" onclick="endReview()">Volver</button></div>`;
+  const w=userWord(reviewQueue[reviewIdx]);
+  if(!w){reviewIdx++;return vSesion()}
+  return `<div class="small" style="margin-bottom:8px">${reviewIdx+1} de ${reviewQueue.length}</div>
+  <div class="blk blk-word">
+    <div class="cap">${LANGNAME(w.lang)}</div>
+    <div class="word">${esc(w.word)}</div>
+    <div class="row">${spkBtn(w.id)}</div>
+  </div>
+  ${reviewRevealed?`
+    ${w.ipa?`<div class="blk blk-ex"><div class="cap">Pronunciación</div><p>${esc(w.ipa)}</p></div>`:''}
+    <div class="blk blk-def"><div class="cap">Definición</div><p>${esc(w.def)}</p></div>
+    ${w.example?`<div class="blk blk-ex"><div class="cap">Ejemplo</div><p><i>${esc(w.example)}</i></p></div>`:''}
+    <div class="row"><button class="btn danger" onclick="answer(false)">No la sabía</button><button class="btn" onclick="answer(true)">La sabía</button></div>
+  `:`<div class="row"><button class="btn" onclick="reveal()">Mostrar significado</button></div>`}
+  <div class="row"><button class="btn ghost" onclick="endReview()">Salir</button></div>`;
+}
+function vRepaso(){
+  if(reviewing)return vSesion();
+  const mine=data.words.filter(w=>w.lang===data.lang);
+  const due=mine.filter(w=>w.next<=today()).length;
+  const warn=(mine.length&&daysSince(data.lastReview)>=7)?`<div class="banner">Repaso semanal pendiente. Último repaso: ${data.lastReview||'nunca'}</div>`:'';
+  return warn+`<div class="blk blk-stat">
+      <div class="cap">Pendientes hoy</div>
+      <div class="word" style="font-size:56px">${due}</div>
+      <p class="small">Palabras de ${LANGNAME(data.lang).toLowerCase()}: ${mine.length}. Último repaso: ${data.lastReview||'nunca'}.</p>
+    </div>
+    <div class="row"><button class="btn" onclick="startReview('due')">Repasar pendientes</button><button class="btn ghost" onclick="startReview('all')">Repasar todas</button></div>`;
+}
+
+/* ---------- MENÚ Y AJUSTES ---------- */
+function openMenu(){sheetOpen=true;$('#sheet').classList.remove('hidden');renderSheet()}
+function closeMenu(){sheetOpen=false;$('#sheet').classList.add('hidden')}
+function renderSheet(){
+  const seg=(opts,cur,fn)=>opts.map(([v,l])=>`<button class="seg ${cur===v?'on':''}" onclick="${fn}('${v}')">${l}</button>`).join('');
+  const pal=k=>{const p=PALETTES[k];return `<button class="pal ${data.palette===k?'on':''}" onclick="setPalette('${k}')"><div class="sw">${p.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</div><span class="lbl">${p.name}</span></button>`};
+  $('#sheet').innerHTML=`<div class="panel">
+    <h2>Ajustes</h2>
+    <span class="cap">Nombre del cuaderno</span>
+    <input id="nm" value="${esc(data.name)}" placeholder="Tu nombre" onchange="setName(this.value)">
+    <span class="cap">Idioma</span>
+    <div class="segs">${seg([['en','Inglés'],['de','Alemán']],data.lang,'setLang')}</div>
+    <span class="cap">Tipografía</span>
+    <div class="segs">${seg([['courier','Courier New'],['didot','Didot'],['helvetica','Helvetica']],data.font,'setFont')}</div>
+    <span class="cap">Fondo</span>
+    <div class="segs">${seg([['dots','Con puntos'],['plain','Liso']],data.bg,'setBg')}</div>
+    <span class="cap">Paleta de colores</span>
+    <div class="palgrid">${pal('steel')}${pal('terra')}${pal('bosque')}${pal('oliva')}</div>
+    <span class="cap">Copia de seguridad</span>
+    <div class="segs">
+      <button class="seg" onclick="exportar()">Exportar</button>
+      <label class="seg" style="display:flex;align-items:center;justify-content:center">Importar<input type="file" accept="application/json,.json" onchange="importar(this.files[0])" style="display:none"></label>
+    </div>
+    <div class="segs"><button class="seg danger" onclick="borrarTodo()">Borrar todo</button></div>
+    <div class="segs"><button class="seg on" onclick="closeMenu()">Cerrar</button></div>
+  </div>`;
+}
+function setName(v){data.name=v.trim();save();render()}
+function setLang(l){data.lang=l;save();editId=null;reviewing=false;view='lista';render()}
+function setFont(f){data.font=f;save();applyTheme();render()}
+function setBg(b){data.bg=b;save();applyTheme();render()}
+function setPalette(p){data.palette=p;save();applyTheme();render()}
+function applyTheme(){
+  const r=document.documentElement.style, p=PALETTES[data.palette];
+  r.setProperty('--dark',p.dark);r.setProperty('--steel',p.steel);r.setProperty('--khaki',p.khaki);
+  r.setProperty('--bg',p.bg);r.setProperty('--dot',p.dot);
+  r.setProperty('--font',FONTS[data.font]);
+  r.setProperty('--wtxt',p.wtxt);
+  r.setProperty('--dotimg',data.bg==='plain'?'none':'radial-gradient(circle,var(--dot) 1.1px,transparent 1.5px)');
+}
+function exportar(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='cuaderno-'+today()+'.json';a.click();
+}
+function importar(file){
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const inc=JSON.parse(r.result);
+      if(!inc||!Array.isArray(inc.words))throw new Error('formato');
+      const ids=new Set(data.words.map(w=>w.id));
+      let n=0;
+      inc.words.forEach(w=>{if(!ids.has(w.id)){data.words.push(w);n++}});
+      if(Array.isArray(inc.known))inc.known.forEach(k=>{if(!data.known.includes(k))data.known.push(k)});
+      if(!data.name&&inc.name)data.name=inc.name;
+      save();toast('Importadas '+n+' palabras nuevas');render();
+    }catch(e){alert('El archivo no es una copia válida')}
+  };
+  r.readAsText(file);
+}
+function borrarTodo(){
+  if(!confirm('¿Borrar todas tus palabras y el historial de la lista base? Haz antes una copia.'))return;
+  data={words:[],known:[],daily:{},lastReview:null,lang:data.lang,name:data.name,font:data.font,palette:data.palette,bg:data.bg};
+  save();render();
+}
+
+/* ---------- NAVEGACIÓN ---------- */
+function setTab(t){
+  editId=null;
+  if(t==='lista')view='lista';
+  if(t!=='repaso')reviewing=false;
+  tab=t;render();
+}
+function render(){
+  $('#owner').textContent=data.name||'tu nombre';
+  $('#acr').textContent=data.lang.toUpperCase();
+  $('#title').textContent=tab==='anadir'&&editId?'Editar palabra':TITLES[tab];
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  let h='';
+  if(tab==='hoy')h=vHoy();
+  else if(tab==='anadir')h=vAnadir();
+  else if(tab==='lista')h=view==='detalle'?vDetalle():vLista();
+  else h=vRepaso();
+  $('#app').innerHTML=h;
+  if(tab==='lista'&&view==='lista')drawList();
+  if(sheetOpen)renderSheet();
+  window.scrollTo(0,0);
+}
+applyTheme();
+render();
+</script>
+</body>
+</html>
