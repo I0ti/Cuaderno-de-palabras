@@ -12,7 +12,7 @@
 :root{
   --bg:#ECEDEE; --dot:#b7bcc0; --ink:#1f2326;
   --dark:#4C5760; --steel:#93A8AC; --cream:#F5ECD1; --khaki:#A59E8C;
-  --font:'Courier New',Courier,monospace;--dotimg:radial-gradient(circle,var(--dot) 1.1px,transparent 1.5px);--wtxt:#1f2326;
+  --font:'Courier New',Courier,monospace;--fs:1;--dotimg:radial-gradient(circle,var(--dot) 1.1px,transparent 1.5px);--wtxt:#1f2326;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -27,46 +27,47 @@ body{
 button,input,select,textarea{font:inherit;color:inherit}
 .cover{padding:22px 20px 0}
 .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.kicker{font-size:16px}
-.owner{font-size:24px;font-weight:bold;word-break:break-word}
+.kicker{font-size:calc(16px*var(--fs))}
+.owner{font-size:calc(24px*var(--fs));font-weight:bold;word-break:break-word}
 .hd-r{display:flex;align-items:center;gap:10px;flex:none}
-.acr{font-size:30px;font-weight:bold;color:var(--khaki);letter-spacing:.04em}
-.menu-btn{width:40px;height:40px;border:0;border-radius:10px;background:var(--khaki);color:#fff;font-size:20px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.section-title{font-size:21px;font-weight:bold;text-transform:uppercase;margin:20px 0 12px;letter-spacing:.02em}
+.acr{font-size:calc(30px*var(--fs));font-weight:bold;color:var(--khaki);letter-spacing:.04em}
+.menu-btn{width:40px;height:40px;border:0;border-radius:10px;background:var(--khaki);color:#fff;font-size:calc(20px*var(--fs));font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.section-title{font-size:calc(21px*var(--fs));font-weight:bold;text-transform:uppercase;margin:20px 0 12px;letter-spacing:.02em}
 main{padding:0 18px}
 .blk{border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 .blk-word{background:var(--steel);color:var(--wtxt)}
 .blk-def{background:var(--dark);color:#f4f4f2}
 .blk-ex{background:var(--cream)}
 .blk-stat{background:var(--dark);color:#f4f4f2;text-align:center}
-.cap{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:bold;margin-bottom:6px;opacity:.85}
-.word{font-size:34px;font-weight:bold;word-break:break-word;line-height:1.15}
-.ipa{font-size:16px;margin-top:4px}
+.cap{font-size:calc(12px*var(--fs));letter-spacing:.08em;text-transform:uppercase;font-weight:bold;margin-bottom:6px;opacity:.85}
+.art{font-weight:normal;opacity:.8}
+.word{font-size:calc(34px*var(--fs));font-weight:bold;word-break:break-word;line-height:1.15}
+.ipa{font-size:calc(16px*var(--fs));margin-top:4px}
 p{margin:4px 0 0;line-height:1.5}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .row>.grow{flex:1}
-.spk{width:46px;height:46px;border-radius:50%;border:0;background:var(--cream);font-size:18px;cursor:pointer;flex:none}
-.chip{display:inline-block;background:var(--cream);color:var(--ink);padding:9px 14px;border-radius:12px;border:0;text-decoration:none;font-size:14px;font-weight:bold;cursor:pointer}
+.spk{width:46px;height:46px;border-radius:50%;border:0;background:var(--cream);font-size:calc(18px*var(--fs));cursor:pointer;flex:none}
+.chip{display:inline-block;background:var(--cream);color:var(--ink);padding:9px 14px;border-radius:12px;border:0;text-decoration:none;font-size:calc(14px*var(--fs));font-weight:bold;cursor:pointer}
 .btn{border:0;border-radius:12px;padding:12px 14px;background:var(--khaki);color:#fff;font-weight:bold;cursor:pointer;flex:1;text-align:center}
 .btn.ghost{background:var(--cream);color:var(--ink)}
 .btn.danger{background:#a4372f}
-.btn.small{flex:none;padding:8px 12px;font-size:13px}
+.btn.small{flex:none;padding:8px 12px;font-size:calc(13px*var(--fs))}
 .item{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
-.item b{font-size:18px}
-.small{font-size:13px;opacity:.8}
-.banner{background:var(--cream);border-radius:12px;padding:12px;margin-bottom:14px;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
-input,textarea,select{width:100%;padding:12px;border:2px solid var(--dark);border-radius:10px;background:var(--cream);margin:4px 0 12px;font-size:16px}
+.item b{font-size:calc(18px*var(--fs))}
+.small{font-size:calc(13px*var(--fs));opacity:.8}
+.banner{background:var(--cream);border-radius:12px;padding:12px;margin-bottom:14px;font-size:calc(14px*var(--fs));box-shadow:0 3px 0 rgba(0,0,0,.12)}
+input,textarea,select{width:100%;padding:12px;border:2px solid var(--dark);border-radius:10px;background:var(--cream);margin:4px 0 12px;font-size:calc(16px*var(--fs))}
 textarea{resize:vertical}
 label.cap{display:block}
 /* Bottom tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent)}
-.tab{background:var(--khaki);color:#fff;border:0;border-radius:14px;padding:12px 4px;font-size:12px;font-weight:bold;line-height:1.25;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .15s,box-shadow .15s}
-.tab.on{transform:translateY(-6px);box-shadow:0 10px 0 rgba(0,0,0,.22),0 14px 18px rgba(0,0,0,.25)}
+.tab{background:var(--khaki);color:#fff;border:0;border-radius:14px;padding:12px 4px;font-size:calc(12px*var(--fs));font-weight:bold;line-height:1.25;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .15s,box-shadow .15s}
+.tab.on{background:var(--dark);transform:translateY(-6px);box-shadow:0 10px 0 rgba(0,0,0,.22),0 14px 18px rgba(0,0,0,.25)}
 /* Menu sheet */
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;z-index:20}
 .sheet.hidden{display:none}
 .panel{background:var(--bg);width:100%;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));background-image:var(--dotimg);background-size:16px 16px}
-.panel h2{font-size:20px;text-transform:uppercase;margin:0 0 6px}
+.panel h2{font-size:calc(20px*var(--fs));text-transform:uppercase;margin:0 0 6px}
 .segs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .seg{flex:1;min-width:120px;border:0;border-radius:12px;padding:12px 10px;background:var(--khaki);color:#fff;font-weight:bold;cursor:pointer;text-align:center}
 .seg.on{background:var(--dark);color:#fff}
@@ -75,10 +76,19 @@ label.cap{display:block}
 .pal.on{border-color:var(--dark)}
 .sw{display:flex;height:30px;border-radius:8px;overflow:hidden;margin-bottom:6px;border:1px solid rgba(0,0,0,.25)}
 .sw i{flex:1}
-.pal span.lbl{font-size:13px;font-weight:bold}
-.note{font-size:12px;opacity:.8;margin:-6px 0 14px}
-.toast{position:fixed;bottom:112px;left:50%;transform:translateX(-50%);background:rgba(31,35,38,.9);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90%;text-align:center}
+.pal span.lbl{font-size:calc(13px*var(--fs));font-weight:bold}
+.note{font-size:calc(12px*var(--fs));opacity:.8;margin:-6px 0 14px}
+.toast{position:fixed;bottom:112px;left:50%;transform:translateX(-50%);background:rgba(31,35,38,.9);color:#fff;padding:10px 16px;border-radius:12px;font-size:calc(14px*var(--fs));z-index:30;max-width:90%;text-align:center}
 .hidden{display:none!important}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.mc{border:3px solid transparent;border-radius:14px;padding:10px 8px;text-align:center;font-weight:bold;font-size:calc(15px*var(--fs));cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.12);min-height:68px;display:flex;align-items:center;justify-content:center;word-break:break-word;line-height:1.25;transition:transform .12s,opacity .2s}
+.mc.w{background:var(--steel);color:var(--wtxt)}
+.mc.d{background:var(--cream);color:var(--ink)}
+.mc.sel{border-color:var(--dark);transform:translateY(-3px)}
+.mc.ok{opacity:.3;pointer-events:none}
+.mc.bad{border-color:#a4372f;animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style>
 </head>
 <body>
@@ -238,7 +248,8 @@ const BASE_RAW=[
 ["selbstverständlich","de","/zɛlpstˈfɛɐ̯ʃtɛntlɪç/","por supuesto, evidente","Das ist doch selbstverständlich."],
 ["zögern","de","/ˈtsøːɡɐn/","vacilar, titubear","Zögern Sie nicht, mich anzurufen."]
 ];
-const BASE=BASE_RAW.map((r,i)=>({id:'b'+i,word:r[0],lang:r[1],ipa:r[2],def:r[3],example:r[4],base:true}));
+const ART={Abschied:'der',Bahnhof:'der',Dankbarkeit:'die',Eigentum:'das',Erfahrung:'die',Gelegenheit:'die',Heimweh:'das',Kummer:'der',Lebenslauf:'der',Nachteil:'der',Rücksicht:'die',Sehnsucht:'die',Stau:'der',Verlust:'der',Vorschlag:'der',Wanderung:'die',Zufall:'der',Ausrede:'die',Bedenken:'das',Brauch:'der',Dringlichkeit:'die',Empfang:'der',Gewissen:'das',Hinweis:'der',Lärm:'der'};
+const BASE=BASE_RAW.map((r,i)=>({id:'b'+i,word:r[0],lang:r[1],art:r[1]==='de'?(ART[r[0]]||''):'',ipa:r[2],def:r[3],example:r[4],base:true}));
 
 let data=load();
 let tab='hoy',view='lista',cur=null,editId=null,search='',sheetOpen=false;
@@ -269,6 +280,7 @@ function daysSince(s){return s?Math.floor((Date.parse(today())-Date.parse(s))/86
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 const userWord=id=>data.words.find(w=>w.id===id);
 const getWord=id=>userWord(id)||BASE.find(b=>b.id===id);
+const wordHTML=w=>(w.art?`<span class="art">${esc(w.art)}</span> `:'')+esc(w.word);
 const LANGNAME=l=>l==='en'?'Inglés':'Alemán';
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 
@@ -293,7 +305,7 @@ function speak(word,lang){
   u.lang=lang==='de'?'de-DE':'en-US';u.rate=0.9;
   speechSynthesis.speak(u);
 }
-function speakId(id){const w=getWord(id);if(w)speak(w.word,w.lang)}
+function speakId(id){const w=getWord(id);if(w)speak((w.art?w.art+' ':'')+w.word,w.lang)}
 const spkBtn=id=>`<button class="spk" onclick="speakId('${id}')" aria-label="Escuchar">🔊</button>`;
 function linkChip(w){
   if(w.lang==='en'){
@@ -312,9 +324,9 @@ function copiarDe(id){
 function ficha(w){
   return `<div class="blk blk-word">
     <div class="cap">${LANGNAME(w.lang)}</div>
-    <div class="word">${esc(w.word)}</div>
+    <div class="word">${wordHTML(w)}</div>
     ${w.ipa?`<div class="ipa">${esc(w.ipa)}</div>`:''}
-    <div class="row">${spkBtn(w.id)}${linkChip(w)}</div>
+    <div class="row" style="justify-content:space-between">${linkChip(w)}${spkBtn(w.id)}</div>
   </div>
   ${w.def?`<div class="blk blk-def"><div class="cap">Definición</div><p>${esc(w.def)}</p></div>`:''}
   ${w.example?`<div class="blk blk-ex"><div class="cap">Ejemplo</div><p><i>${esc(w.example)}</i></p></div>`:''}
@@ -334,7 +346,7 @@ function vHoy(){
 function guardarBase(id){
   const b=BASE.find(x=>x.id===id);
   if(data.words.some(w=>w.lang===b.lang&&w.word.toLowerCase()===b.word.toLowerCase())){toast('Ya está en tus palabras');return}
-  data.words.push({id:uid(),word:b.word,lang:b.lang,ipa:b.ipa,def:b.def,example:b.example,notes:'',added:today(),box:0,next:today(),from:'base'});
+  data.words.push({id:uid(),word:b.word,art:b.art||'',lang:b.lang,ipa:b.ipa,def:b.def,example:b.example,notes:'',added:today(),box:0,next:today(),from:'base'});
   save();toast('Guardada en Mis palabras');render();
 }
 function yaLaConozco(id){
@@ -346,17 +358,26 @@ function resetKnown(){data.known=[];data.daily={};save();render()}
 /* ---------- AÑADIR / EDITAR ---------- */
 function vAnadir(){
   const w=editId?userWord(editId):null;
-  return formHTML(w||{word:'',lang:data.lang,ipa:'',def:'',example:'',notes:''},!!w);
+  return formHTML(w||{word:'',art:'',lang:data.lang,ipa:'',def:'',example:'',notes:''},!!w);
 }
 function formHTML(w,isEdit){
   return `<div class="blk blk-ex">
     <span class="cap">Palabra</span>
     <input id="f_word" value="${esc(w.word)}" autocapitalize="none" autocorrect="off">
     <span class="cap">Idioma</span>
-    <select id="f_lang">
+    <select id="f_lang" onchange="toggleArt()">
       <option value="en" ${w.lang==='en'?'selected':''}>Inglés</option>
       <option value="de" ${w.lang==='de'?'selected':''}>Alemán</option>
     </select>
+    <div id="art_wrap" class="${w.lang==='de'?'':'hidden'}">
+      <span class="cap">Artículo (alemán)</span>
+      <select id="f_art">
+        <option value="" ${!w.art?'selected':''}>— sin artículo —</option>
+        <option value="der" ${w.art==='der'?'selected':''}>der</option>
+        <option value="die" ${w.art==='die'?'selected':''}>die</option>
+        <option value="das" ${w.art==='das'?'selected':''}>das</option>
+      </select>
+    </div>
     <span class="cap">Pronunciación</span>
     <input id="f_ipa" value="${esc(w.ipa)}">
     <span class="cap">Definición</span>
@@ -371,10 +392,12 @@ function formHTML(w,isEdit){
     </div>
   </div>`;
 }
+function toggleArt(){$('#art_wrap').classList.toggle('hidden',$('#f_lang').value!=='de')}
 function saveWord(){
   const word=$('#f_word').value.trim();
   if(!word){alert('Escribe la palabra');return}
-  const obj={word,lang:$('#f_lang').value,ipa:$('#f_ipa').value.trim(),def:$('#f_def').value.trim(),example:$('#f_ex').value.trim(),notes:$('#f_notes').value.trim()};
+  const lang=$('#f_lang').value;
+  const obj={word,lang,art:lang==='de'?$('#f_art').value:'',ipa:$('#f_ipa').value.trim(),def:$('#f_def').value.trim(),example:$('#f_ex').value.trim(),notes:$('#f_notes').value.trim()};
   let id=editId;
   if(editId){Object.assign(userWord(editId),obj);toast('Cambios guardados')}
   else{id=uid();data.words.push({id,...obj,added:today(),box:0,next:today(),from:'manual'});toast('Palabra guardada')}
@@ -398,7 +421,7 @@ function drawList(){
     .sort((a,b)=>a.word.localeCompare(b.word,'de'));
   const el=$('#lst');if(!el)return;
   el.innerHTML=items.length?items.map(w=>`<div class="blk blk-ex item" onclick="openDetail('${w.id}')">
-      <div><b>${esc(w.word)}</b>
+      <div><b>${wordHTML(w)}</b>
       <div class="small">${esc(w.def)}</div></div>
       <button class="btn small" onclick="event.stopPropagation();editWord('${w.id}')">Editar</button></div>`).join('')
     :`<div class="blk blk-ex"><p>No hay palabras de ${LANGNAME(data.lang).toLowerCase()} todavía. Guarda alguna desde la palabra del día o añádela en Añadir palabra.</p></div>`;
@@ -421,48 +444,142 @@ function delWord(id){
 
 /* ---------- REPASO ---------- */
 function shuffle(a){return a.sort(()=>Math.random()-0.5)}
-function startReview(mode){
-  const list=shuffle(data.words.filter(w=>w.lang===data.lang&&(mode==='all'||w.next<=today())));
-  if(!list.length){alert('No hay palabras para repasar');return}
-  reviewQueue=list.map(w=>w.id);reviewIdx=0;reviewRevealed=false;reviewing=true;render();
-}
-function reveal(){reviewRevealed=true;render()}
-function answer(ok){
-  const w=userWord(reviewQueue[reviewIdx]);
+let rv=null;
+const ROUND=5;
+function updateBox(id,ok){
+  const w=userWord(id);
   if(w){w.box=ok?Math.min(w.box+1,4):0;w.next=addDays(INTERVALS[w.box]);save()}
-  reviewIdx++;reviewRevealed=false;
-  if(reviewIdx>=reviewQueue.length){data.lastReview=today();save()}
-  render();
 }
-function endReview(){reviewing=false;render()}
+function startReview(mode){
+  let list=data.words.filter(w=>w.lang===data.lang&&(mode==='all'||w.next<=today()));
+  if(data.lang==='en')list=list.filter(w=>w.def);
+  if(!list.length){alert('No hay palabras para repasar');return}
+  rv={lang:data.lang,ids:shuffle(list.map(w=>w.id)),i:0,right:0,stage:'ask'};
+  if(rv.lang==='en')startRound();
+  reviewing=true;render();
+}
+function endReview(){reviewing=false;rv=null;render()}
+function finishReview(){data.lastReview=today();save();rv.stage='end';render()}
+
+/* Inglés: fichas para relacionar palabra y significado */
+function startRound(){
+  rv.round=rv.ids.slice(rv.i,rv.i+ROUND);
+  rv.wordOrder=shuffle([...rv.round]);rv.defOrder=shuffle([...rv.round]);
+  rv.matched=[];rv.mist={};rv.selW=null;rv.selD=null;rv.wrong=null;rv.stage='play';
+}
+function tapCard(kind,id){
+  if(rv.wrong||rv.matched.includes(id))return;
+  if(kind==='w')rv.selW=rv.selW===id?null:id;else rv.selD=rv.selD===id?null:id;
+  checkPair();render();
+}
+function checkPair(){
+  if(!rv.selW||!rv.selD)return;
+  if(rv.selW===rv.selD){
+    rv.matched.push(rv.selW);rv.selW=null;rv.selD=null;
+    if(rv.matched.length===rv.round.length){
+      rv.round.forEach(id=>{const ok=!rv.mist[id];if(ok)rv.right++;updateBox(id,ok)});
+      rv.stage='roundEnd';
+    }
+  }else{
+    rv.mist[rv.selW]=true;rv.wrong={w:rv.selW,d:rv.selD};
+    setTimeout(()=>{if(rv&&rv.wrong){rv.wrong=null;rv.selW=null;rv.selD=null;render()}},650);
+  }
+}
+function nextRound(){
+  rv.i+=ROUND;
+  if(rv.i>=rv.ids.length){finishReview();return}
+  startRound();render();
+}
+function vMatch(){
+  const cards=(order,kind)=>order.map(id=>{
+    const w=userWord(id);
+    const m=rv.matched.includes(id);
+    const sel=(kind==='w'?rv.selW:rv.selD)===id;
+    const bad=rv.wrong&&(kind==='w'?rv.wrong.w===id:rv.wrong.d===id);
+    return `<button class="mc ${kind} ${m?'ok':''} ${sel?'sel':''} ${bad?'bad':''}" onclick="tapCard('${kind}','${id}')">${kind==='w'?wordHTML(w):esc(w.def)}</button>`;
+  }).join('');
+  const nr=Math.ceil(rv.ids.length/ROUND), r=Math.floor(rv.i/ROUND)+1;
+  if(rv.stage==='roundEnd'){
+    const first=rv.round.filter(id=>!rv.mist[id]).length;
+    return `<div class="blk blk-stat"><div class="cap">Ronda ${r} de ${nr}</div><b>¡Ronda completada!</b>
+      <p>${first} de ${rv.round.length} a la primera.</p></div>
+      <div class="row"><button class="btn" onclick="nextRound()">${r>=nr?'Terminar':'Siguiente ronda'}</button></div>`;
+  }
+  return `<div class="small" style="margin-bottom:8px">Ronda ${r} de ${nr} · toca una palabra y su significado</div>
+    <div class="match"><div class="col">${cards(rv.wordOrder,'w')}</div><div class="col">${cards(rv.defOrder,'d')}</div></div>
+    <div class="row"><button class="btn ghost" onclick="endReview()">Salir</button></div>`;
+}
+
+/* Alemán: escribir la palabra y elegir el artículo */
+const normDe=s=>s.trim().toLowerCase().replace(/^(der|die|das)\s+/,'');
+function vGerman(){
+  const w=userWord(rv.ids[rv.i]);
+  const head=`<div class="small" style="margin-bottom:8px">${rv.i+1} de ${rv.ids.length}</div>`;
+  if(rv.stage==='result'){
+    const r=rv.res, ok=r.wordOK&&r.artOK;
+    const shown=r.art==='-'?'sin artículo':r.art;
+    return head+`<div class="blk blk-word">
+        <div class="cap">${ok?'✔ Correcto':'✘ Revisa'}</div>
+        <div class="word">${wordHTML(w)}</div>
+        ${w.ipa?`<div class="ipa">${esc(w.ipa)}</div>`:''}
+        <div class="row">${spkBtn(w.id)}</div>
+      </div>
+      <div class="blk blk-ex"><div class="cap">Tu respuesta</div>
+        <p>Palabra: ${r.wordOK?'✔':'✘'} ${esc(r.word)}</p>
+        <p>Artículo: ${r.artOK?'✔':'✘'} ${esc(shown)}</p>
+        ${w.example?`<div class="cap" style="margin-top:12px">Ejemplo</div><p><i>${esc(w.example)}</i></p>`:''}
+      </div>
+      <div class="row"><button class="btn" onclick="nextDe()">${rv.i+1>=rv.ids.length?'Terminar':'Siguiente'}</button></div>`;
+  }
+  return head+`<div class="blk blk-def"><div class="cap">Significado</div><p style="font-size:calc(22px*var(--fs))">${esc(w.def||'(sin definición)')}</p></div>
+    <div class="blk blk-ex">
+      <span class="cap">Palabra en alemán</span>
+      <input id="g_word" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')checkDe()">
+      <span class="cap">Artículo</span>
+      <select id="g_art">
+        <option value="?">— elige —</option>
+        <option value="der">der</option>
+        <option value="die">die</option>
+        <option value="das">das</option>
+        <option value="-">sin artículo (verbo, adjetivo…)</option>
+      </select>
+      <div class="row"><button class="btn" onclick="checkDe()">Comprobar</button></div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="endReview()">Salir</button></div>`;
+}
+function checkDe(){
+  const w=userWord(rv.ids[rv.i]);
+  const word=$('#g_word').value, art=$('#g_art').value;
+  if(!word.trim()||art==='?'){alert('Escribe la palabra y elige el artículo');return}
+  const wordOK=normDe(word)===normDe(w.word);
+  const artOK=(art==='-'?'':art)===(w.art||'');
+  rv.res={word:word.trim(),art,wordOK,artOK};
+  const ok=wordOK&&artOK;
+  if(ok)rv.right++;
+  updateBox(w.id,ok);
+  rv.stage='result';render();
+}
+function nextDe(){
+  rv.i++;
+  if(rv.i>=rv.ids.length){finishReview();return}
+  rv.stage='ask';render();
+}
+
 function vSesion(){
-  if(reviewIdx>=reviewQueue.length)return `<div class="blk blk-stat"><b>Repaso terminado</b><p class="small">Has repasado ${reviewQueue.length} palabras.</p></div><div class="row"><button class="btn" onclick="endReview()">Volver</button></div>`;
-  const w=userWord(reviewQueue[reviewIdx]);
-  if(!w){reviewIdx++;return vSesion()}
-  return `<div class="small" style="margin-bottom:8px">${reviewIdx+1} de ${reviewQueue.length}</div>
-  <div class="blk blk-word">
-    <div class="cap">${LANGNAME(w.lang)}</div>
-    <div class="word">${esc(w.word)}</div>
-    <div class="row">${spkBtn(w.id)}</div>
-  </div>
-  ${reviewRevealed?`
-    ${w.ipa?`<div class="blk blk-ex"><div class="cap">Pronunciación</div><p>${esc(w.ipa)}</p></div>`:''}
-    <div class="blk blk-def"><div class="cap">Definición</div><p>${esc(w.def)}</p></div>
-    ${w.example?`<div class="blk blk-ex"><div class="cap">Ejemplo</div><p><i>${esc(w.example)}</i></p></div>`:''}
-    <div class="row"><button class="btn danger" onclick="answer(false)">No la sabía</button><button class="btn" onclick="answer(true)">La sabía</button></div>
-  `:`<div class="row"><button class="btn" onclick="reveal()">Mostrar significado</button></div>`}
-  <div class="row"><button class="btn ghost" onclick="endReview()">Salir</button></div>`;
+  if(rv.stage==='end')return `<div class="blk blk-stat"><b>Repaso terminado</b><p>${rv.right} de ${rv.ids.length} a la primera.</p></div><div class="row"><button class="btn" onclick="endReview()">Volver</button></div>`;
+  return rv.lang==='en'?vMatch():vGerman();
 }
 function vRepaso(){
-  if(reviewing)return vSesion();
+  if(reviewing&&rv)return vSesion();
   const mine=data.words.filter(w=>w.lang===data.lang);
   const due=mine.filter(w=>w.next<=today()).length;
   const warn=(mine.length&&daysSince(data.lastReview)>=7)?`<div class="banner">Repaso semanal pendiente. Último repaso: ${data.lastReview||'nunca'}</div>`:'';
   return warn+`<div class="blk blk-stat">
       <div class="cap">Pendientes hoy</div>
-      <div class="word" style="font-size:56px">${due}</div>
+      <div class="word" style="font-size:calc(56px*var(--fs))">${due}</div>
       <p class="small">Palabras de ${LANGNAME(data.lang).toLowerCase()}: ${mine.length}. Último repaso: ${data.lastReview||'nunca'}.</p>
     </div>
+    <p class="small">${data.lang==='en'?'Juego de fichas: relaciona cada palabra con su significado.':'Verás el significado: escribe la palabra en alemán y elige su artículo.'}</p>
     <div class="row"><button class="btn" onclick="startReview('due')">Repasar pendientes</button><button class="btn ghost" onclick="startReview('all')">Repasar todas</button></div>`;
 }
 
@@ -491,6 +608,7 @@ function renderSheet(){
     </div>
     <div class="segs"><button class="seg danger" onclick="borrarTodo()">Borrar todo</button></div>
     <div class="segs"><button class="seg on" onclick="closeMenu()">Cerrar</button></div>
+    <p class="note" style="text-align:center">Versión 1.2</p>
   </div>`;
 }
 function setName(v){data.name=v.trim();save();render()}
@@ -503,6 +621,7 @@ function applyTheme(){
   r.setProperty('--dark',p.dark);r.setProperty('--steel',p.steel);r.setProperty('--khaki',p.khaki);
   r.setProperty('--bg',p.bg);r.setProperty('--dot',p.dot);
   r.setProperty('--font',FONTS[data.font]);
+  r.setProperty('--fs',data.font==='didot'?'1.22':'1');
   r.setProperty('--wtxt',p.wtxt);
   r.setProperty('--dotimg',data.bg==='plain'?'none':'radial-gradient(circle,var(--dot) 1.1px,transparent 1.5px)');
 }
